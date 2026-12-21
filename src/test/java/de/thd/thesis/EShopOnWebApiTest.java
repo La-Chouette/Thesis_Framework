@@ -15,7 +15,9 @@ import java.time.Duration;
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.*;
 
-@Testcontainers
+@Testcontainers(
+    disabledWithoutDocker = true
+)
 class EShopOnWebApiTest {
 
     private static final String API_SERVICE = "eshoppublicapi-1";
