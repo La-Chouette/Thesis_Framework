@@ -46,6 +46,7 @@ abstract class FrameworkTestBase {   //  this means it has no tests itself, othe
         AppConfig.ComposeConfig c = CONFIG.compose();
         String host = APP.getServiceHost(c.apiService(), c.apiPort());
         int port = APP.getServicePort(c.apiService(), c.apiPort());
-        RestAssured.baseURI = "http://" + host  ":" + port;
+        RestAssured.baseURI = "http://" + host + ":" + port;
         System.out.println("API under test: " + RestAssured.baseURI);
     }
+}
