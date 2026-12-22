@@ -12,6 +12,9 @@ import org.testcontainers.junit.jupiter.Testcontainers;     // to enable the use
 import java.io.File;  //
 import java.time.Duration;
 
+import io.restassured.RestAssured;
+import org.junit.jupiter.api.BeforeAll;
+
 @Testcontainers(disabledWithoutDocker = true)  // Turns on automatic start and stop of containers; skips the tests if Docker isn't running
 
 /** Create one shared app's config for all framework tests. */
@@ -36,4 +39,13 @@ abstract class FrameworkTestBase {   //  this means it has no tests itself, othe
                         Wait.forHttp(c.readinessPath())
                                 .forStatusCode(200)
                                 .withStartupTimeout(Duration.ofMinutes(5)));
-    }}
+    }
+
+    @BeforeAll  // this method will be run once before any tests are run
+    static void connectToApi() {
+        AppConfig.ComposeConfig c = CONFIG.compose();
+        String host = APP.getServiceHost(c.apiService(), c.apiPort());
+        int port = APP.getServicePort(c.apiService(), c.apiPort());
+        RestAssured.baseURI = "http://" + host  ":" + port;
+        System.out.println("API under test: " + RestAssured.baseURI);
+    }
