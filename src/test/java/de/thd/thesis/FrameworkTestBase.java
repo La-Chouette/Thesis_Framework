@@ -15,6 +15,10 @@ import java.time.Duration;
 import io.restassured.RestAssured;
 import org.junit.jupiter.api.BeforeAll;
 
+import io.restassured.http.ContentType;
+import java.util.Map;
+import static io.restassured.RestAssured.given;
+
 @Testcontainers(disabledWithoutDocker = true)  // Turns on automatic start and stop of containers; skips the tests if Docker isn't running
 
 /** Create one shared app's config for all framework tests. */
